@@ -1,0 +1,457 @@
+/* style.css */
+:root {
+    --primary-color: #3f51b5; /* Adjust to match the purple/blue in screenshot */
+    --primary-hover: #303f9f;
+    --secondary-color: #f8f9fa;
+    --success-color: #28a745;
+    --success-hover: #218838;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --text-primary: #1a1a24;
+    --text-secondary: #5e5e6e;
+    --text-muted: #999999;
+    --bg-gradient: linear-gradient(135deg, #fdf1f4 0%, #eef0ff 50%, #f4f7f6 100%);
+    --card-bg: #ffffff;
+    --border-color: #e0e4eb;
+    --input-bg: #f8f9fc;
+    --border-radius: 16px;
+    --input-border-radius: 12px;
+    --box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 3rem 1rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    gap: 12px;
+}
+
+.logo-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.app-header h1 {
+    font-size: 2rem;
+    color: #434cb8; /* Specific blue/purple from screenshot */
+    margin-bottom: 0.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.app-header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    max-width: 80%;
+    margin: 0 auto;
+}
+
+.main-card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 2rem;
+    box-shadow: var(--box-shadow);
+    flex-grow: 1;
+}
+
+.wide-card {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    color: #2c3248;
+}
+
+.card-title svg {
+    width: 24px;
+    height: 24px;
+    color: #4a5568;
+}
+
+/* Form Styles */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #2c3248;
+    font-size: 0.95rem;
+}
+
+.form-group label svg {
+    width: 18px;
+    height: 18px;
+    color: #4a5568;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.input-icon {
+    position: absolute;
+    left: 14px;
+    color: #718096;
+    width: 20px;
+    height: 20px;
+}
+
+.form-control, input, select {
+    width: 100%;
+    padding: 0.85rem 1rem;
+    padding-left: 1rem; /* Will be overridden if icon present */
+    border: 1px solid var(--border-color);
+    border-radius: var(--input-border-radius);
+    font-size: 1rem;
+    transition: var(--transition);
+    background-color: var(--input-bg);
+    color: #2d3748;
+}
+
+.has-icon {
+    padding-left: 42px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(67, 76, 184, 0.1);
+}
+
+.readonly-input {
+    background-color: #f1f3f8;
+    color: #a0aec0;
+    cursor: not-allowed;
+    border-color: #edf2f7;
+}
+
+.required {
+    color: var(--danger-color);
+}
+
+.error-message {
+    color: var(--danger-color);
+    font-size: 0.875rem;
+    margin-top: 0.5rem;
+    display: block;
+}
+
+/* Button Styles */
+.btn {
+    display: inline-block;
+    padding: 1rem 1.5rem;
+    font-size: 1.05rem;
+    font-weight: 600;
+    text-align: center;
+    border: none;
+    border-radius: var(--input-border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(63, 81, 181, 0.2);
+}
+
+.btn-success {
+    background-color: var(--success-color);
+    color: white;
+}
+
+.btn-success:hover {
+    background-color: var(--success-hover);
+}
+
+.btn-secondary {
+    background-color: #e2e6ea;
+    color: var(--text-primary);
+}
+
+.btn-secondary:hover {
+    background-color: #dae0e5;
+}
+
+.btn-danger {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+}
+
+.btn-warning {
+    background-color: var(--warning-color);
+    color: #333;
+}
+
+.btn-warning:hover {
+    background-color: #e0a800;
+}
+
+.btn-sm {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    border-radius: 8px;
+}
+
+.btn-block {
+    width: 100%;
+    display: block;
+}
+
+/* Utilities */
+.hidden { display: none !important; }
+.mt-4 { margin-top: 1rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mb-4 { margin-bottom: 1rem; }
+.text-center { text-align: center; }
+.text-muted { color: var(--text-muted); }
+.text-danger { color: var(--danger-color); }
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-primary { color: var(--primary-color); }
+
+/* Loader Overlay */
+.loader-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(255,255,255,0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loader {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid var(--primary-color);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+    margin-bottom: 1rem;
+}
+
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+/* Specific Components */
+.pin-input {
+    font-size: 2rem;
+    text-align: center;
+    letter-spacing: 0.5rem;
+    font-weight: 700;
+    background-color: #fff;
+}
+
+.success-badge {
+    background: rgba(40, 167, 69, 0.1);
+    color: var(--success-color);
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    font-weight: 600;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+}
+
+.success-icon-large {
+    font-size: 4rem;
+    color: var(--success-color);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.receipt-card {
+    background: #f8f9fa;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+}
+
+.receipt-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+.receipt-row:last-child { border-bottom: none; }
+
+.receipt-label { font-weight: 500; color: var(--text-secondary); }
+.receipt-val { font-weight: 600; text-align: right; }
+
+.badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+.badge-day { background: var(--primary-color); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.875rem; }
+.badge-success { background: var(--success-color); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.875rem; }
+
+/* Grid form */
+.grid-form {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+}
+
+@media(min-width: 768px) {
+    .grid-form {
+        grid-template-columns: 1fr 1fr;
+    }
+    .full-width {
+        grid-column: 1 / -1;
+    }
+}
+
+/* ===== Single-file view router ===== */
+.app-view {
+    display: none;
+}
+
+.app-view.active {
+    display: block;
+}
+
+/* The admin dashboard needs flex layout when active */
+#view-admin.app-view.active {
+    display: flex;
+}
+
+/* Stronger rule so .admin-layout (loaded from admin.css later) can never
+   force the hidden admin dashboard to render */
+#view-admin.app-view:not(.active) {
+    display: none !important;
+}
+
+/* ===== Landing page ===== */
+.app-footer {
+    text-align: center;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+}
+
+.role-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.role-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 2rem 1rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    background: var(--card-bg);
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: center;
+    color: var(--text-primary);
+    font-family: inherit;
+}
+
+.role-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--box-shadow);
+    border-color: var(--primary-color);
+}
+
+.role-icon {
+    font-size: 2.25rem;
+    line-height: 1;
+}
+
+.role-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+}
+
+.role-desc {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+.role-student:hover {
+    border-color: var(--success-color);
+    background: rgba(40, 167, 69, 0.04);
+}
+
+.role-admin:hover {
+    border-color: var(--primary-color);
+    background: rgba(63, 81, 181, 0.04);
+}
+
+@media (max-width: 480px) {
+    .role-grid {
+        grid-template-columns: 1fr;
+    }
+}
