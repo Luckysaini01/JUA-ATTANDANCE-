@@ -12,7 +12,7 @@
    CONFIGURATION
    ===================================================== */
 
-// Set SPREADSHEET_ID and ADMIN_PIN in Apps Script Script Properties.
+// Set ADMIN_PIN in Apps Script Script Properties. The spreadsheet ID is configured below.
 
 // Orientation configuration
 const ORIENTATION_DAYS = 21;
@@ -2532,7 +2532,7 @@ function getSpreadsheet_() {
   if (!spreadsheetId) {
 
     throw new Error(
-      'Configure SPREADSHEET_ID in Apps Script Script Properties first'
+      'Spreadsheet ID is not configured in Code.gs'
     );
 
   }
@@ -2543,9 +2543,7 @@ function getSpreadsheet_() {
 }
 
 function getSpreadsheetId_() {
-  return PropertiesService
-    .getScriptProperties()
-    .getProperty('SPREADSHEET_ID') || '';
+  return '1_0eh0509986l-7nwTHIrXCIMv-sfg_Os9j428pbE-bg';
 }
 
 function getAdminPin_() {

@@ -29,14 +29,20 @@ document.addEventListener('DOMContentLoaded', () => {
         loadSheetLink();
     });
 
-    // Auto-refresh dashboard stats every 30 seconds while the Dashboard
-    // view is visible — so Present Today updates live as students check in.
+    // Refresh dashboard stats periodically while the Dashboard is visible.
     setInterval(() => {
         const dashboard = document.getElementById('dashboard');
         if (App.current === 'admin' && dashboard && dashboard.classList.contains('active')) {
-            loadDashboardStats();
+            loadDashboardStats(true);
         }
-    }, 30000);
+    }, 15000);
+
+    document.addEventListener('visibilitychange', () => {
+        const dashboard = document.getElementById('dashboard');
+        if (!document.hidden && App.current === 'admin' && dashboard && dashboard.classList.contains('active')) {
+            loadDashboardStats(true);
+        }
+    });
 });
 
 function loadViewData(view) {
@@ -92,21 +98,43 @@ function populateDaySelects(selectedDay = 'Day-01') {
 }
 
 // --- DASHBOARD ---
-async function loadDashboardStats() {
-    UI.showLoader('Loading stats...');
-    const res = await API.getDashboardStats();
-    UI.hideLoader();
-    
-    if (res.success) {
-        const stats = res.data || {};
-        document.getElementById('statTotal').textContent = stats.totalStudents ?? 0;
-        document.getElementById('statPresent').textContent = stats.present ?? 0;
-        document.getElementById('statAbsent').textContent = stats.absent ?? 0;
-        document.getElementById('statLeave').textContent = stats.leave ?? 0;
-        document.getElementById('statNotMarked').textContent = stats.notMarked ?? 0;
-        document.getElementById('statPercentage').textContent = (stats.attendancePercentage ?? 0) + '%';
-    } else {
-        UI.showToast(res.message || 'Failed to load stats', 'error');
+let dashboardStatsRequestInFlight = false;
+
+async function loadDashboardStats(silent = false) {
+    if (dashboardStatsRequestInFlight) return;
+
+    dashboardStatsRequestInFlight = true;
+    if (!silent) UI.showLoader('Loading stats...');
+
+    try {
+        const res = await API.getDashboardStats();
+        if (res.success) {
+            const stats = res.data || {};
+            document.getElementById('statTotal').textContent = stats.totalStudents ?? 0;
+            document.getElementById('statPresent').textContent = stats.present ?? 0;
+            document.getElementById('statAbsent').textContent = stats.absent ?? 0;
+            document.getElementById('statLeave').textContent = stats.leave ?? 0;
+            document.getElementById('statNotMarked').textContent = stats.notMarked ?? 0;
+            document.getElementById('statPercentage').textContent = (stats.attendancePercentage ?? 0) + '%';
+
+            const status = document.getElementById('dashboardLiveStatus');
+            if (status) {
+                const mode = API.mockModeActive ? 'Demo data' : 'Live data';
+                status.textContent = `${mode} · ${stats.currentDay || 'Day unavailable'} · Updated ${new Date().toLocaleTimeString()}`;
+            }
+        } else {
+            const status = document.getElementById('dashboardLiveStatus');
+            if (status) status.textContent = 'Update failed · retrying';
+            if (!silent) UI.showToast(res.message || 'Failed to load stats', 'error');
+        }
+    } catch (error) {
+        console.error('Failed to load dashboard stats:', error);
+        const status = document.getElementById('dashboardLiveStatus');
+        if (status) status.textContent = 'Connection error · retrying';
+        if (!silent) UI.showToast('Failed to load stats', 'error');
+    } finally {
+        dashboardStatsRequestInFlight = false;
+        if (!silent) UI.hideLoader();
     }
 }
 

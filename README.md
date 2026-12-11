@@ -30,7 +30,7 @@ This is a production-ready, serverless application built with **HTML/CSS/JS** fo
 
 ### Part 1 — Connect the Database (Google Sheet)
 
-The app uses **one** Google Spreadsheet with **5 tabs**. Configure its ID in Apps Script Script Properties; the setup function creates the tabs.
+The app uses **one** Google Spreadsheet with **5 tabs**. Its ID is configured in `Code.gs`; the setup function creates the tabs.
 
 #### Step 1.1 — Open your spreadsheet
 1. Go to [Google Sheets](https://sheets.google.com) and open (or create) your spreadsheet.
@@ -69,7 +69,6 @@ This is the step that makes data flow into your spreadsheet. **You must do this 
 #### Step 2.3 — Configure private Script Properties
 1. In Apps Script, open **Project Settings** (gear icon).
 2. Under **Script Properties**, add:
-   - `SPREADSHEET_ID` — the ID from your Google Sheets URL (between `/d/` and `/edit`).
    - `ADMIN_PIN` — your private 8-digit admin PIN. Do not put it in source code, the Settings sheet, or GitHub.
 3. Save the properties before continuing. The PIN is read only by the backend.
 

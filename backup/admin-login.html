@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - JU Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-bg">
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Admin Panel</h1>
+            <p>JU Orientation Attendance 2026</p>
+        </header>
+
+        <main class="main-card">
+            <h2 class="card-title">Admin Login</h2>
+
+            <form id="adminLoginForm" class="app-form">
+                <div class="form-group pin-group">
+                    <label for="adminPin">Admin PIN</label>
+                    <input type="password" id="adminPin" name="adminPin"
+                           placeholder="Enter Admin PIN"
+                           required autocomplete="off" class="pin-input">
+                    <span class="error-message" id="loginError"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+                    Login
+                </button>
+            </form>
+        </main>
+
+        <div id="loaderOverlay" class="loader-overlay hidden">
+            <div class="loader"></div>
+            <p id="loaderText">Authenticating...</p>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

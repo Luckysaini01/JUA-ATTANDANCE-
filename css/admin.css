@@ -98,6 +98,19 @@
     margin-bottom: 2rem;
 }
 
+.dashboard-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.dashboard-live-status {
+    color: #64748b;
+    font-size: 0.875rem;
+}
+
 /* Stats Grid */
 .stats-grid {
     display: grid;

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Success - JU Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo-container">
+                <div style="width:50px;height:50px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,0.1);padding:4px;">
+                    <svg viewBox="0 0 100 100" width="40" height="40">
+                        <circle cx="50" cy="50" r="48" fill="#e6f0fa"/>
+                        <path d="M50 15 L30 40 L45 40 L45 75 L55 75 L55 40 L70 40 Z" fill="#ff6b6b"/>
+                        <text x="50" y="90" font-family="Arial" font-weight="bold" font-size="20" text-anchor="middle" fill="#000">JU</text>
+                    </svg>
+                </div>
+                <h1>JU Check-In Portal</h1>
+            </div>
+        </header>
+        <main class="main-card success-card">
+            <div class="success-icon-large">✓</div>
+            <h1 class="success-title">Attendance Marked Successfully</h1>
+
+            <div class="receipt-card" id="receiptCard">
+                <!-- Details will be injected by JS -->
+            </div>
+
+            <button class="btn btn-secondary btn-block mt-4" onclick="window.location.href='index.html'">
+                Return to Home
+            </button>
+        </main>
+    </div>
+
+    <script src="js/utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const dataStr = sessionStorage.getItem('attendanceSuccessData');
+            if (dataStr) {
+                let data;
+                try {
+                    data = JSON.parse(dataStr);
+                } catch (err) {
+                    window.location.href = 'index.html';
+                    return;
+                }
+                // Escape student-controlled values before injecting into HTML (prevents XSS).
+                const esc = (v) => String(v == null ? '' : v).replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+                const time = data.timestamp ? new Date(data.timestamp).toLocaleString() : '--';
+                const receiptCard = document.getElementById('receiptCard');
+
+                receiptCard.innerHTML = `
+                    <div class="receipt-row"><span class="receipt-label">Student:</span> <span class="receipt-val">${esc(data.name)}</span></div>
+                    <div class="receipt-row"><span class="receipt-label">Enrollment:</span> <span class="receipt-val">${esc(data.enrollment)}</span></div>
+                    <div class="receipt-row"><span class="receipt-label">Course:</span> <span class="receipt-val">${esc(data.course)}</span></div>
+                    ${data.branch ? `<div class="receipt-row"><span class="receipt-label">Branch:</span> <span class="receipt-val">${esc(data.branch)}</span></div>` : ''}
+                    ${data.semester ? `<div class="receipt-row"><span class="receipt-label">Semester:</span> <span class="receipt-val">${esc(data.semester)}</span></div>` : ''}
+                    ${data.batch ? `<div class="receipt-row"><span class="receipt-label">Batch:</span> <span class="receipt-val">${esc(data.batch)}</span></div>` : ''}
+                    <div class="receipt-row"><span class="receipt-label">Day:</span> <span class="receipt-val badge-day">${esc(data.day)}</span></div>
+                    <div class="receipt-row"><span class="receipt-label">Status:</span> <span class="receipt-val badge-success">${esc(data.status)}</span></div>
+                    <div class="receipt-row"><span class="receipt-label">Time:</span> <span class="receipt-val text-muted">${esc(time)}</span></div>
+                `;
+            } else {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
